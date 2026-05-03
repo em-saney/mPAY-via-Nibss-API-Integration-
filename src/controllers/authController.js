@@ -39,7 +39,7 @@ const login = async (req, res) => {
 
 // GET /api/auth/me
 const getMe = async (req, res) => {
-  // req.customer is already attached by authenticate middleware
+  
   return successResponse(res, req.customer);
 };
 

@@ -1,7 +1,7 @@
 const accountService = require('../services/accountService');
 const { successResponse, errorResponse } = require('../utils/helpers');
 
-// GET /api/account/info
+// get api account info
 const getAccountInfo = async (req, res) => {
   try {
     const data = await accountService.getAccountInfo(req.customer._id);
@@ -11,7 +11,7 @@ const getAccountInfo = async (req, res) => {
   }
 };
 
-// GET /api/account/balance
+// get api account balance
 const getBalance = async (req, res) => {
   try {
     const data = await accountService.getLiveBalance(req.customer._id);
@@ -21,7 +21,7 @@ const getBalance = async (req, res) => {
   }
 };
 
-// GET /api/account/name-enquiry/:accountNumber
+// get api account enquiry 
 const nameEnquiry = async (req, res) => {
   try {
     const { accountNumber } = req.params;

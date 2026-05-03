@@ -1,14 +1,12 @@
 const axios = require('axios');
 
-// Cache the NIBSS JWT in memory so we don't fetch it on every request
+// Caching the nibss in memory so we don't fetch it on every request
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
-/**
- * Fetches a fresh NIBSS JWT using apiKey + apiSecret.
- * Caches it and reuses until it expires.
- * Called automatically before every NIBSS request.
- */
+
+ //Fetches a fresh NIBSS JWT using apiKey + apiSecret.
+ 
 const getNibssToken = async () => {
   const now = Date.now();
 
@@ -47,15 +45,7 @@ const getNibssToken = async () => {
   return cachedToken;
 };
 
-/**
- * Makes an authenticated HTTP request to the NIBSS API.
- * Automatically gets/refreshes the NIBSS JWT before every call.
- *
- * @param {string} method  - 'GET' | 'POST'
- * @param {string} path    - e.g. '/api/insertBvn'
- * @param {object} body    - request body (for POST requests)
- * @returns {object}       - response data from NIBSS
- */
+
 const nibssRequest = async (method, path, body = null) => {
   const token = await getNibssToken();
 

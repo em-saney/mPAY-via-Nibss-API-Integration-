@@ -27,27 +27,27 @@ const customerSchema = new mongoose.Schema(
       trim: true,
     },
 
-    // Hashed with bcrypt - 12 rounds
+    // hashing with bcrypt
     password: {
       type: String,
       required: true,
-      select: false, // never returned in queries unless explicitly requested
+      select: false,
     },
 
-    // 4-digit transaction PIN - hashed separately with bcrypt - 12 rounds
+    // 4 digit transaction PIN - hashed separately with bcrypt
     pin: {
       type: String,
       required: true,
-      select: false, // never returned in queries unless explicitly requested
+      select: false,
     },
 
-    // Date of birth used during KYC verification
+    // date of birth used during KYC verification
     dob: {
       type: String,
       required: true, // format: "YYYY-MM-DD"
     },
 
-    // KYC fields - kycId is the raw BVN or NIN number
+    // kyc fields - kycId is the raw BVN or NIN number
     kycType: {
       type: String,
       enum: ['bvn', 'nin'],
@@ -56,14 +56,14 @@ const customerSchema = new mongoose.Schema(
     kycId: {
       type: String,
       required: true,
-      select: false, // NEVER exposed in any API response
+      select: false,
     },
     isVerified: {
       type: Boolean,
       default: false,
     },
 
-    // Populated after NIBSS account/create succeeds
+    // populating  after NIBSS account creation is succeesful 
     accountNumber: {
       type: String,
       unique: true,
@@ -85,7 +85,7 @@ const customerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hash password before every save if it was modified
+// hashing password before every save if it was modified
 customerSchema.pre('save', async function () {
   if (this.isModified('password')) {
     this.password = await bcrypt.hash(this.password, 12);
@@ -95,17 +95,17 @@ customerSchema.pre('save', async function () {
   }
 });
 
-// Compare plain password against hashed
+// comparing plain password against hashed one
 customerSchema.methods.comparePassword = async function (plain) {
   return bcrypt.compare(plain, this.password);
 };
 
-// Compare plain PIN against hashed
+// comparing plain PIN against hashed
 customerSchema.methods.comparePin = async function (plain) {
   return bcrypt.compare(plain, this.pin);
 };
 
-// Strip ALL sensitive fields before sending to client
+// stripping ALL sensitive fields before sending to client
 customerSchema.methods.toJSON = function () {
   const obj = this.toObject();
   delete obj.password;
